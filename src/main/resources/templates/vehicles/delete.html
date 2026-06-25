@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head th:replace="~{fragments/layout :: head('Brisanje vozila')}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow-1 container py-4">
+    <div class="card border-danger shadow-sm mx-auto" style="max-width: 540px;">
+        <div class="card-body">
+            <h1 class="h4 text-danger"><i class="bi bi-exclamation-triangle"></i> Potvrda brisanja</h1>
+            <p class="mt-3">Jeste li sigurni da želite obrisati vozilo
+                <strong th:text="${vehicle.brand + ' ' + vehicle.model + ' (' + vehicle.registration + ')'}">vozilo</strong>?
+            </p>
+            <p class="text-muted small">
+                Brisanjem će se trajno ukloniti i svi pripadajući servisi, točenja goriva i podsjetnici.
+            </p>
+            <form method="post" th:action="@{/vehicles/{id}/delete(id=${vehicle.id})}">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Da, obriši
+                </button>
+                <a th:href="@{/vehicles/{id}(id=${vehicle.id})}" class="btn btn-outline-secondary">Odustani</a>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
+

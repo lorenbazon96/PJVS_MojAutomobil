@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head th:replace="~{fragments/layout :: head('Vozila')}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="flex-grow-1 container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Vozila</h1>
+        <a th:href="@{/vehicles/new}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Dodaj vozilo
+        </a>
+    </div>
+
+    <form class="row g-2 mb-3" method="get" th:action="@{/vehicles}">
+        <input type="hidden" name="sortField" th:value="${sortField}">
+        <input type="hidden" name="sortDir" th:value="${sortDir}">
+        <div class="col-sm-8 col-md-6">
+            <input type="text" class="form-control" name="search" th:value="${search}"
+                   placeholder="Pretraži po marki, modelu ili registraciji...">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">
+                <i class="bi bi-search"></i> Traži
+            </button>
+        </div>
+        <div class="col-auto" th:if="${search != null and !search.isEmpty()}">
+            <a th:href="@{/vehicles(sortField=${sortField},sortDir=${sortDir})}"
+               class="btn btn-outline-secondary">Poništi</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr>
+                <th>
+                    <a class="text-decoration-none text-dark"
+                       th:href="@{/vehicles(search=${search},sortField='brand',sortDir=${sortField == 'brand' ? reverseDir : 'asc'})}">
+                        Marka <i class="bi bi-arrow-down-up small"></i>
+                    </a>
+                </th>
+                <th>
+                    <a class="text-decoration-none text-dark"
+                       th:href="@{/vehicles(search=${search},sortField='model',sortDir=${sortField == 'model' ? reverseDir : 'asc'})}">
+                        Model <i class="bi bi-arrow-down-up small"></i>
+                    </a>
+                </th>
+                <th>
+                    <a class="text-decoration-none text-dark"
+                       th:href="@{/vehicles(search=${search},sortField='year',sortDir=${sortField == 'year' ? reverseDir : 'asc'})}">
+                        Godina <i class="bi bi-arrow-down-up small"></i>
+                    </a>
+                </th>
+                <th>Registracija</th>
+                <th class="text-end">Kilometraža</th>
+                <th>
+                    <a class="text-decoration-none text-dark"
+                       th:href="@{/vehicles(search=${search},sortField='registrationExpiry',sortDir=${sortField == 'registrationExpiry' ? reverseDir : 'asc'})}">
+                        Istek reg. <i class="bi bi-arrow-down-up small"></i>
+                    </a>
+                </th>
+                <th class="text-end">Akcije</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="v : ${vehicles}">
+                <td th:text="${v.brand}">Marka</td>
+                <td th:text="${v.model}">Model</td>
+                <td th:text="${v.year}">2020</td>
+                <td th:text="${v.registration}">REG</td>
+                <td class="text-end" th:text="${#numbers.formatInteger(v.mileage, 0, 'POINT')} + ' km'">0 km</td>
+                <td th:text="${#temporals.format(v.registrationExpiry, 'dd.MM.yyyy.')}">datum</td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/vehicles/{id}(id=${v.id})}" class="btn btn-sm btn-outline-primary"
+                       title="Detalji"><i class="bi bi-eye"></i></a>
+                    <a th:href="@{/vehicles/{id}/edit(id=${v.id})}" class="btn btn-sm btn-outline-secondary"
+                       title="Uredi"><i class="bi bi-pencil"></i></a>
+                    <a th:href="@{/vehicles/{id}/delete(id=${v.id})}" class="btn btn-sm btn-outline-danger"
+                       title="Obriši"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            <tr th:if="${vehicles.isEmpty()}">
+                <td colspan="7" class="text-center text-muted py-4">
+                    Nema pronađenih vozila.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
+

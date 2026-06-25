@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head th:replace="~{fragments/layout :: head('Detalji vozila')}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<main class="flex-grow-1 container py-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${vehicle.brand + ' ' + vehicle.model}">Vozilo</h1>
+            <span class="badge text-bg-secondary" th:text="${vehicle.registration}">REG</span>
+            <span class="text-muted" th:text="'God. ' + ${vehicle.year}">2020</span>
+        </div>
+        <div class="text-nowrap">
+            <a th:href="@{/vehicles/{id}/edit(id=${vehicle.id})}" class="btn btn-outline-secondary">
+                <i class="bi bi-pencil"></i> Uredi
+            </a>
+            <a th:href="@{/vehicles/{id}/delete(id=${vehicle.id})}" class="btn btn-outline-danger">
+                <i class="bi bi-trash"></i> Obriši
+            </a>
+            <a th:href="@{/vehicles}" class="btn btn-link">Natrag na popis</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm"><div class="card-body">
+                <h6 class="text-muted">Kilometraža</h6>
+                <p class="h5 mb-0" th:text="${#numbers.formatInteger(vehicle.mileage, 0, 'POINT')} + ' km'">0</p>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm"><div class="card-body">
+                <h6 class="text-muted">Istek registracije</h6>
+                <p class="h5 mb-0" th:text="${#temporals.format(vehicle.registrationExpiry, 'dd.MM.yyyy.')}">datum</p>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm"><div class="card-body">
+                <h6 class="text-muted">Troškovi servisa</h6>
+                <p class="h5 mb-0"><span th:text="${#numbers.formatDecimal(totalServiceCost, 1, 2)}">0</span> €</p>
+            </div></div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm"><div class="card-body">
+                <h6 class="text-muted">Ukupni troškovi</h6>
+                <p class="h5 mb-0"><span th:text="${#numbers.formatDecimal(totalCost, 1, 2)}">0</span> €</p>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-tools"></i> Servisi</span>
+            <a th:href="@{/vehicles/{id}/services/new(id=${vehicle.id})}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg"></i> Dodaj servis
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Datum</th><th>Tip</th><th>Opis</th>
+                    <th class="text-end">Kilometraža</th><th class="text-end">Cijena</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${vehicle.services}">
+                    <td th:text="${#temporals.format(s.date, 'dd.MM.yyyy.')}">datum</td>
+                    <td th:text="${s.type}">tip</td>
+                    <td th:text="${s.description}">opis</td>
+                    <td class="text-end" th:text="${#numbers.formatInteger(s.mileage, 0, 'POINT')} + ' km'">0</td>
+                    <td class="text-end" th:text="${#numbers.formatDecimal(s.price, 1, 2)} + ' €'">0</td>
+                    <td class="text-end text-nowrap">
+                        <a th:href="@{/vehicles/{vid}/services/{id}/edit(vid=${vehicle.id},id=${s.id})}"
+                           class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                        <form class="d-inline" method="post"
+                              th:action="@{/vehicles/{vid}/services/{id}/delete(vid=${vehicle.id},id=${s.id})}"
+                              onsubmit="return confirm('Obrisati ovaj servis?');">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${vehicle.services.isEmpty()}">
+                    <td colspan="6" class="text-center text-muted py-3">Nema unesenih servisa.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-fuel-pump"></i> Točenja goriva</span>
+            <a th:href="@{/vehicles/{id}/fuel/new(id=${vehicle.id})}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg"></i> Dodaj točenje
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Datum</th><th class="text-end">Litara</th>
+                    <th class="text-end">Cijena</th><th class="text-end">Kilometraža</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="f : ${vehicle.fuelLogs}">
+                    <td th:text="${#temporals.format(f.date, 'dd.MM.yyyy.')}">datum</td>
+                    <td class="text-end" th:text="${#numbers.formatDecimal(f.liters, 1, 2)} + ' L'">0</td>
+                    <td class="text-end" th:text="${#numbers.formatDecimal(f.price, 1, 2)} + ' €'">0</td>
+                    <td class="text-end" th:text="${#numbers.formatInteger(f.mileage, 0, 'POINT')} + ' km'">0</td>
+                    <td class="text-end text-nowrap">
+                        <a th:href="@{/vehicles/{vid}/fuel/{id}/edit(vid=${vehicle.id},id=${f.id})}"
+                           class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                        <form class="d-inline" method="post"
+                              th:action="@{/vehicles/{vid}/fuel/{id}/delete(vid=${vehicle.id},id=${f.id})}"
+                              onsubmit="return confirm('Obrisati ovo točenje?');">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${vehicle.fuelLogs.isEmpty()}">
+                    <td colspan="5" class="text-center text-muted py-3">Nema unesenih točenja goriva.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-bell"></i> Podsjetnici</span>
+            <a th:href="@{/vehicles/{id}/reminders/new(id=${vehicle.id})}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-lg"></i> Dodaj podsjetnik
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Naslov</th><th>Opis</th><th>Dospijeće</th><th>Status</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${vehicle.reminders}">
+                    <td th:text="${r.title}">naslov</td>
+                    <td th:text="${r.description}">opis</td>
+                    <td th:text="${#temporals.format(r.dueDate, 'dd.MM.yyyy.')}">datum</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.status.name() == 'ACTIVE'} ? 'text-bg-warning' : 'text-bg-success'"
+                              th:text="${r.status.label}">status</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <form th:if="${r.status.name() == 'ACTIVE'}" class="d-inline" method="post"
+                              th:action="@{/vehicles/{vid}/reminders/{id}/done(vid=${vehicle.id},id=${r.id})}">
+                            <button class="btn btn-sm btn-outline-success" title="Označi izvršenim">
+                                <i class="bi bi-check2"></i></button>
+                        </form>
+                        <a th:href="@{/vehicles/{vid}/reminders/{id}/edit(vid=${vehicle.id},id=${r.id})}"
+                           class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                        <form class="d-inline" method="post"
+                              th:action="@{/vehicles/{vid}/reminders/{id}/delete(vid=${vehicle.id},id=${r.id})}"
+                              onsubmit="return confirm('Obrisati ovaj podsjetnik?');">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${vehicle.reminders.isEmpty()}">
+                    <td colspan="5" class="text-center text-muted py-3">Nema unesenih podsjetnika.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
+

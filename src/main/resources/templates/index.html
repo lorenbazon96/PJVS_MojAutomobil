@@ -1,0 +1,81 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+  <head th:replace="~{fragments/layout :: head('Naslovna')}"></head>
+  <body class="d-flex flex-column min-vh-100">
+    <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+    <main class="flex-grow-1">
+      <div class="app-hero text-white py-5">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="app-quick-actions">
+                <a th:href="@{/dashboard}" class="btn btn-primary btn-lg">
+                  <i class="bi bi-speedometer2"></i> Otvori nadzornu ploču
+                </a>
+                <a
+                  th:href="@{/vehicles/new}"
+                  class="btn btn-outline-light btn-lg"
+                >
+                  <i class="bi bi-plus-lg"></i> Dodaj vozilo
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="app-hero-card p-4 p-lg-5 text-center">
+                <img
+                  th:src="@{/img/logo.svg}"
+                  src="/img/logo.svg"
+                  alt="Moj automobil logo"
+                  class="app-hero-logo mb-3"
+                />
+                <h2 class="h4 fw-bold mb-0">Auto dashboard</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <div class="row g-4 app-action-grid">
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <span class="app-feature-icon"
+                  ><i class="bi bi-card-list"></i
+                ></span>
+                <h5 class="card-title">Vozila</h5>
+                <a th:href="@{/vehicles}" class="stretched-link">Otvori</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <span class="app-feature-icon"
+                  ><i class="bi bi-graph-up"></i
+                ></span>
+                <h5 class="card-title">Nadzorna ploča</h5>
+                <a th:href="@{/dashboard}" class="stretched-link">Otvori</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <span class="app-feature-icon"
+                  ><i class="bi bi-plus-circle"></i
+                ></span>
+                <h5 class="card-title">Novo vozilo</h5>
+                <a th:href="@{/vehicles/new}" class="stretched-link">Dodaj</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script th:replace="~{fragments/layout :: scripts}"></script>
+  </body>
+</html>

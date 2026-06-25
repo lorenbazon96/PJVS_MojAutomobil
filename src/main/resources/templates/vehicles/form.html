@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="hr">
+<head th:replace="~{fragments/layout :: head(${vehicle.id == null ? 'Novo vozilo' : 'Uredi vozilo'})}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow-1 container py-4">
+    <h1 class="h3 mb-4" th:text="${vehicle.id == null ? 'Novo vozilo' : 'Uredi vozilo'}">Vozilo</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post" th:action="@{/vehicles/save}" th:object="${vehicle}" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Marka</label>
+                        <input type="text" class="form-control" th:field="*{brand}"
+                               th:classappend="${#fields.hasErrors('brand')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{brand}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Model</label>
+                        <input type="text" class="form-control" th:field="*{model}"
+                               th:classappend="${#fields.hasErrors('model')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{model}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Godina proizvodnje</label>
+                        <input type="number" class="form-control" th:field="*{year}"
+                               th:classappend="${#fields.hasErrors('year')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{year}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Registracijska oznaka</label>
+                        <input type="text" class="form-control" th:field="*{registration}"
+                               th:classappend="${#fields.hasErrors('registration')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{registration}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Kilometraža (km)</label>
+                        <input type="number" class="form-control" th:field="*{mileage}"
+                               th:classappend="${#fields.hasErrors('mileage')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{mileage}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Istek registracije</label>
+                        <input type="date" class="form-control" th:field="*{registrationExpiry}"
+                               th:classappend="${#fields.hasErrors('registrationExpiry')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{registrationExpiry}"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Spremi
+                    </button>
+                    <a th:href="@{/vehicles}" class="btn btn-outline-secondary">Odustani</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
+

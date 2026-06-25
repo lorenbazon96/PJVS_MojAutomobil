@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Moj automobil logo</title>
+  <desc id="desc">Stilizirani automobil unutar kružne oznake.</desc>
+  <defs>
+    <linearGradient id="paint" x1="12" y1="82" x2="84" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ef4444"/>
+      <stop offset="0.55" stop-color="#dc2626"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#020617" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <circle cx="48" cy="48" r="42" fill="#050505"/>
+  <circle cx="48" cy="48" r="36" fill="none" stroke="url(#paint)" stroke-width="4" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <path d="M24 56h4l6.1-14.2A9 9 0 0 1 42.4 36h14.9a9 9 0 0 1 8.3 5.6L72 56h3a5 5 0 0 1 5 5v7H16v-7a5 5 0 0 1 5-5h3Z" fill="url(#paint)"/>
+    <path d="M37.3 44.1A4 4 0 0 1 41 41.6h15.4a4 4 0 0 1 3.7 2.5L64 53H33.5l3.8-8.9Z" fill="#fee2e2" opacity="0.9"/>
+    <circle cx="31" cy="68" r="8" fill="#020617"/>
+    <circle cx="65" cy="68" r="8" fill="#020617"/>
+    <circle cx="31" cy="68" r="3" fill="#f8fafc"/>
+    <circle cx="65" cy="68" r="3" fill="#f8fafc"/>
+    <path d="M70 59h6M20 59h6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  </g>
+</svg>
